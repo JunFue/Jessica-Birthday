@@ -16,11 +16,15 @@ create table public.greetings (
 -- Enable RLS
 alter table public.greetings enable row level security;
 
--- Public Policy: Allow anyone to insert/submit a message
+-- Public Policy: Allow anyone (anonymous) to insert/submit a message
 create policy "Anyone can submit a greeting"
   on public.greetings
   for insert
+  to anon
   with check (true);
+
+-- Explicitly grant insert permission to anon role
+grant insert on public.greetings to anon;
 
 -- Deny public reading (Only server action with Service Role Key will read)
 create policy "No public direct reads"
