@@ -94,25 +94,7 @@ const HorizontalCarousel = forwardRef<CarouselHandle, HorizontalCarouselProps>(
       return () => window.removeEventListener("keydown", handleKey);
     }, [paginate]);
 
-    // Mouse wheel → horizontal navigation
-    useEffect(() => {
-      let cooldown = false;
-      function handleWheel(e: WheelEvent) {
-        // Don't hijack scroll when user is interacting with form inputs
-        const tag = (e.target as HTMLElement)?.tagName;
-        if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
 
-        const delta =
-          Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
-        if (cooldown || Math.abs(delta) < 30) return;
-        cooldown = true;
-        setTimeout(() => (cooldown = false), 800);
-        e.preventDefault();
-        paginate(delta > 0 ? 1 : -1);
-      }
-      window.addEventListener("wheel", handleWheel, { passive: false });
-      return () => window.removeEventListener("wheel", handleWheel);
-    }, [paginate]);
 
     // Drag end handler
     function handleDragEnd(event: any, info: any) {
